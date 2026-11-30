@@ -11,12 +11,12 @@ export const HOME_IMG = {
 };
 
 export const HERO = {
-  // Black Friday-hero (november 2026). Tekst komt uit de banner van Thomas.
+  // Actiehero: End of Year Sale (was Black Friday, november 2026).
   checks: ['100-night trial', '2-year warranty'],
-  eyebrow: 'Black Friday Sale',
+  eyebrow: 'End of Year Sale',
   title: ['Buy 1,', 'get 1 free'],
   sub: ['Your coolest sleep yet.', 'Two for the price of one.'],
-  cta: { label: 'Shop Black Friday sale', to: '/product/signature-cold-pillow?bundle=1p1' },
+  cta: { label: 'Shop the End of Year Sale', to: '/product/signature-cold-pillow?bundle=1p1' },
   trust: [
     ['moon', '100-night trial'],
     ['truck', 'Free shipping US & Canada'],
