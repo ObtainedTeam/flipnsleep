@@ -59,7 +59,7 @@ export default function Shop() {
                 <b>{prod.name}</b>
                 <span className="is-desc">{prod.tagline}</span>
                 <div className="sk-pc-foot">
-                  <span className="sk-price">From {formatPrice(p, symbol)}{cm && <s>{formatPrice(cm, symbol)}</s>}</span>
+                  <span className="sk-price">{prod.sizes.length > 1 ? 'From ' : ''}{formatPrice(p, symbol)}{cm && <s>{formatPrice(cm, symbol)}</s>}</span>
                   <span className="sk-go" aria-hidden="true"><Ico name="right" /></span>
                 </div>
               </Link></Reveal>

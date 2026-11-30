@@ -42,6 +42,10 @@ const META = {
     title: "Arctic Air Cooling Comforter | flip'nsleep",
     desc: 'A lightweight all-season comforter with a 100% organic-cotton shell and a double-sided cool-touch finish. Breathable, made for hot sleepers. Free shipping and a 100-night trial.',
   },
+  '/product/signature-sleep-mask': {
+    title: "Signature Sleep Mask | flip'nsleep",
+    desc: 'A wide, silky sleep mask that blocks up to 99% of light. Cool satin side, cozy plush side, self-fastening with no tight straps and no hair pulling. Machine washable, four colours.',
+  },
   '/how-it-works': {
     title: "How It Works | flip'nsleep",
     desc: 'A cool-touch fabric (Q-max 0.26), adjustable shredded memory foam and a cozy bamboo side. One flip to a cooler night — no gadgets, no plugs.',

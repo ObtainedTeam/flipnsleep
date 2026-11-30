@@ -80,13 +80,20 @@ const COMFORTER = {
   "King|Stone Grey": 44288675381313,  "King|Ash": 44288791478337,  "King|Driftwood": 44288791511105,  "King|Glacier Blue": 44288791543873,
 };
 
+// Signature Sleep Mask: één maat, 4 kleuren (zelfde product als het cadeau).
+const MASK = {
+  "One size|Baby Blue": 51239482622017, "One size|Pink": 51239482654785, "One size|Gray": 51239482687553, "One size|Black": 51239482720321,
+};
+
 const VARIANT_MAPS = {
+  'signature-sleep-mask':     { map: MASK,      order: 'size|color' },
   'cooling-weighted-blanket': { map: WEIGHTED,  order: 'size|color' },
   'bamboo-sheet-set':         { map: BAMBOO,    order: 'size|color' },
   'cooling-comforter':        { map: COMFORTER, order: 'size|color' },
 };
 
 export const SHOPIFY_HANDLES = {
+  'signature-sleep-mask':     'sleep-mask-free-gift',
   'cooling-weighted-blanket': 'cloudweight-weighted-blanket',
   'bamboo-sheet-set':         'breeze-bamboo-sheet-set',
   'cooling-comforter':        'arctic-air-cooling-comforter',

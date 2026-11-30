@@ -171,7 +171,7 @@ export function HotSleeperStats({ stats, title = 'Made for hot sleepers', text }
       </Reveal>
       <ul className="pd-stats">
         {stats.map((s) => (
-          <li key={s.label}><b>{s.text ? s.text : <CountUp value={s.value} decimals={s.decimals} />}</b><span>{s.label}</span></li>
+          <li key={s.label}><b>{s.text ? s.text : <><CountUp value={s.value} decimals={s.decimals} />{s.suffix || ''}</>}</b><span>{s.label}</span></li>
         ))}
       </ul>
     </div></section>

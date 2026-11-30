@@ -122,3 +122,7 @@
   .pd-opts { gap: 16px; margin: 22px 0 14px; }
   .pd-opt { padding-block: 12px; }
 }
+
+/* Slaapmasker: verwijzing naar de kussendeal */
+.pd-freewith { margin: 14px 0 0; padding: 10px 14px; border-radius: 14px; background: var(--sky); color: var(--ink); font-size: 15px; line-height: 1.45; }
+.pd-freewith a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }

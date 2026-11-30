@@ -84,7 +84,7 @@ export default function Cart({ isOpen, onClose }) {
     const compare = p.compareAt ? (isCA ? p.compareAt.cad : p.compareAt.usd) : null;
     return {
       type: 'product', key: `p:${i.productId}|${i.size}|${i.color}`, item: i, qty: i.qty,
-      name: p.name, sub: p.colors.length > 1 ? `${i.size} · ${i.color}` : i.size, image: p.images[0], imgFit: 'contain',
+      name: p.name, sub: p.colors.length > 1 ? (p.sizes.length > 1 ? `${i.size} · ${i.color}` : i.color) : i.size, image: p.images[0], imgFit: 'contain',
       unit: getPrice(p, isCA), compare, pillows: 0,
       dec: () => CartContext.updateProductQty(i.productId, i.size, i.color, i.qty - 1),
       inc: () => CartContext.updateProductQty(i.productId, i.size, i.color, i.qty + 1),

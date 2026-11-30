@@ -54,6 +54,10 @@ export const PILLOW_SPLIT = [
   { image: IMG.coverInside, caption: 'Adapts to you', bg: 'lilac', fit: 'contain' },
 ];
 export const VARIANT_SPLIT = {
+  'signature-sleep-mask': [
+    { image: '/images/mask-photo-fit.webp', caption: 'Fastens anywhere on the band', fit: 'cover' },
+    { image: '/images/mask-photo-stay.webp', caption: 'Stays flat at the back of your head', fit: 'cover' },
+  ],
   'cooling-weighted-blanket': [
     { image: '/images/weighted-5.webp', caption: 'Even weight, edge to edge', fit: 'cover' },
     { image: '/images/weighted-hero.webp', caption: 'Breathes while it settles you', fit: 'cover' },

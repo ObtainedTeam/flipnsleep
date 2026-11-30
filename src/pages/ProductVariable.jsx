@@ -45,6 +45,12 @@ export default function ProductVariable({ onCartOpen }) {
   const purchasable = isProductPurchasable(product.id, size, color);
   const hasColors = product.colors.length > 1;
   const split = VARIANT_SPLIT[product.id] || product.images.slice(1, 3).map((image) => ({ image, caption: product.tagline, fit: 'cover' }));
+  const oneSize = product.sizes.length === 1;
+  // Galerij: de eerste foto volgt de gekozen kleur (als het product die per kleur heeft).
+  const gallery = product.images.map((src, i) => ({
+    src: i === 0 && product.heroByColor ? (product.heroByColor[color] || src) : src,
+    alt: (product.alts && product.alts[i]) || `${product.name}, photo ${i + 1}`,
+  }));
 
   const addToCart = () => {
     if (!purchasable) return;
@@ -61,7 +67,7 @@ export default function ProductVariable({ onCartOpen }) {
         <Crumbs name={product.name} />
         <section className="pd-top">
           <div className="pd-sticky">
-            <Gallery key={product.id} images={product.images.map((src, i) => ({ src, alt: `${product.name}, photo ${i + 1}` }))} />
+            <Gallery key={product.id} images={gallery} />
             <GalleryReview rvw={rvw} productName={product.name} />
           </div>
 
@@ -75,16 +81,20 @@ export default function ProductVariable({ onCartOpen }) {
               {compare && <span>Save {formatPrice(compare - price, symbol)}</span>}
             </div>
 
-            <div style={{ margin: '24px 0 20px' }}>
+            {product.freeWith && (
+              <p className="pd-freewith">Free with every <Link to="/product/signature-cold-pillow?bundle=1p1">1+1 and 2+2 Signature Cold Pillow bundle</Link>, in Baby Blue.</p>
+            )}
+
+            {!oneSize && <div style={{ margin: '24px 0 20px' }}>
               <div className="pd-label">Size: <span>{size}</span></div>
               <div className="pd-chips" role="group" aria-label="Size">
                 {product.sizes.map(s => <button key={s} type="button" className="pd-chip" aria-pressed={s === size} onClick={() => setSize(s)}>{s}</button>)}
               </div>
               {product.sizeInfo && <div style={{ fontSize: 15, color: 'var(--ink-2)', marginTop: 12 }}>{product.sizeInfo[size]}</div>}
-            </div>
+            </div>}
 
             {hasColors && (
-              <div style={{ marginBottom: 24 }}>
+              <div style={{ margin: oneSize ? '24px 0' : '0 0 24px' }}>
                 <div className="pd-label">Colour: <span>{color}</span></div>
                 <div className="pd-chips" role="group" aria-label="Colour" style={{ gap: 12 }}>
                   {product.colors.map((col, i) => (
@@ -109,8 +119,8 @@ export default function ProductVariable({ onCartOpen }) {
 
       <ExplainAccordion title={product.tagline.replace(/\.$/, '')} chips={product.highlights} items={variantAccordion(product)} />
 
-      <HotSleeperStats stats={VARIANT_STATS}
-        text="Built for people who sleep warm, in breathable materials that don't trap heat. Try it at home with free shipping and plenty of time to decide." />
+      <HotSleeperStats stats={product.stats || VARIANT_STATS} title={product.statsTitle}
+        text={product.statsText || "Built for people who sleep warm, in breathable materials that don't trap heat. Try it at home with free shipping and plenty of time to decide."} />
 
       <NightBand bottom={hasTextReviews ? 'sky' : 'ink'} title="Try it for 100 nights," accent="risk-free"
         text="Free shipping across the US and Canada. Not for you? Send it back for free and get a full refund."
@@ -123,7 +133,7 @@ export default function ProductVariable({ onCartOpen }) {
 
       <CompleteYourBed current={product.id} />
 
-      <StickyBuyBar targetRef={buyRef} name={product.name} price={`${formatPrice(price, symbol)}, ${size}${hasColors ? `, ${color}` : ''}`} onAdd={addToCart} disabled={!purchasable} label={purchasable ? 'Add to cart' : 'Coming soon'} />
+      <StickyBuyBar targetRef={buyRef} name={product.name} price={`${formatPrice(price, symbol)}${oneSize ? '' : `, ${size}`}${hasColors ? `, ${color}` : ''}`} onAdd={addToCart} disabled={!purchasable} label={purchasable ? 'Add to cart' : 'Coming soon'} />
     </div>
   );
 }

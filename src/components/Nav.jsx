@@ -20,7 +20,7 @@ const prodCard = (id, isCA) => {
   const p = productById(id);
   return {
     to: `/product/${p.id}`, name: p.name, img: p.images[0], price: getPrice(p, isCA),
-    compare: p.compareAt ? (isCA ? p.compareAt.cad : p.compareAt.usd) : null, badge: p.badge || 'New', from: true, cover: true,
+    compare: p.compareAt ? (isCA ? p.compareAt.cad : p.compareAt.usd) : null, badge: p.badge || 'New', from: p.sizes.length > 1, cover: true,
   };
 };
 
@@ -30,6 +30,7 @@ const CATS = [
   { key: 'comforters', label: 'Comforters', intro: 'Lightweight, double-sided cooling comforters for people who sleep hot.', cards: (ca) => [prodCard('cooling-comforter', ca)] },
   { key: 'blankets', label: 'Blankets', intro: 'Grounding weight in a breathable bamboo cover that does not trap heat.', cards: (ca) => [prodCard('cooling-weighted-blanket', ca)] },
   { key: 'sheets', label: 'Sheets', intro: 'Silky 400-thread-count bamboo that wicks moisture and sleeps cool.', cards: (ca) => [prodCard('bamboo-sheet-set', ca)] },
+  { key: 'masks', label: 'Sleep Masks', intro: 'A wide, silky band that blocks up to 99% of light, with a cool side and a cozy side.', cards: (ca) => [prodCard('signature-sleep-mask', ca)] },
   { key: 'toppers', label: 'Toppers', soon: IMG.tileToppers },
   { key: 'silk', label: 'Silk Series', soon: IMG.tileSilk },
 ];

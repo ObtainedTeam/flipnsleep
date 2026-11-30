@@ -92,7 +92,9 @@ export function ProductRail({ title = 'Our most loved sleep products', intro = '
 // kussenkaarten heten allebei Signature Cold Pillow, met de deal als badge, en
 // openen de productpagina met die optie al gekozen.
 // ---------------------------------------------------------------------------
-const GRID_PHOTOS = { '1p1': '/images/gallery-hero.webp', '2p2': '/images/gallery-flip.webp', 'cooling-weighted-blanket': '/images/weighted-1.webp', 'bamboo-sheet-set': '/images/bamboo-sheets-1.webp' };
+const GRID_PHOTOS = { '1p1': '/images/gallery-hero.webp', '2p2': '/images/gallery-flip.webp', 'signature-sleep-mask': '/images/mask-hero-blue.webp', 'cooling-comforter': '/images/comforter-1.webp', 'cooling-weighted-blanket': '/images/weighted-1.webp', 'bamboo-sheet-set': '/images/bamboo-sheets-1.webp' };
+// Volgorde van de overige producten in het raster (na de twee kussenkaarten).
+const GRID_ORDER = ['signature-sleep-mask', 'cooling-comforter', 'cooling-weighted-blanket', 'bamboo-sheet-set'];
 export function ProductGrid({ title = 'Our most loved sleep products', intro = 'Cooling comfort from head to toe.' }) {
   const { symbol, isCA } = useCurrency();
   const items = [
@@ -103,9 +105,10 @@ export function ProductGrid({ title = 'Our most loved sleep products', intro = '
       tag: b.pillows === 2 ? 'Buy 1, get 1 free' : 'Buy 2, get 2 free',
       price: getPrice(b, isCA), compare: isCA ? b.compareAt.cad : b.compareAt.usd, from: false,
     })),
-    ...products.filter(p => GRID_PHOTOS[p.id]).map(p => ({
+    ...GRID_ORDER.map(id => products.find(p => p.id === id)).filter(Boolean).map(p => ({
       key: p.id, to: `/product/${p.id}`, img: GRID_PHOTOS[p.id], name: p.name, alt: p.name, desc: p.tagline,
-      price: getPrice(p, isCA), compare: p.compareAt ? (isCA ? p.compareAt.cad : p.compareAt.usd) : null, from: true,
+      price: getPrice(p, isCA), compare: p.compareAt ? (isCA ? p.compareAt.cad : p.compareAt.usd) : null, from: p.sizes.length > 1,
+      tag: p.id === 'signature-sleep-mask' ? 'New' : null,
     })),
   ];
   return (
