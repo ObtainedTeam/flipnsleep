@@ -1,3 +1,4 @@
+import QuickAdd from './QuickAdd';
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { IMG, BUNDLES, products, FAQ_ITEMS, dim, rs } from '../data';
@@ -41,7 +42,7 @@ export function ProductRail({ title = 'Our most loved sleep products', intro = '
     })),
     ...products.map(p => ({
       key: p.id, to: `/product/${p.id}`, img: p.images[0], name: p.name, desc: p.tagline,
-      price: getPrice(p, isCA), compare: p.compareAt ? (isCA ? p.compareAt.cad : p.compareAt.usd) : null, from: true,
+      price: getPrice(p, isCA), compare: p.compareAt ? (isCA ? p.compareAt.cad : p.compareAt.usd) : null, from: p.sizes.length > 1,
     })),
   ].filter(it => it.key !== exclude && !(exclude === 'signature-cold-pillow' && it.pillows));
 
@@ -56,7 +57,7 @@ export function ProductRail({ title = 'Our most loved sleep products', intro = '
       </div>
       <div className="sk-rail" ref={rail}>
         {items.map(it => (
-          <Link key={it.key} to={it.to} className="sk-pc">
+          <div key={it.key} className="sk-pc"><Link to={it.to} className="sk-pc-link">
             <div className="sk-pc-img">
               {it.tag && <span className="sk-tag">{it.tag}</span>}
               {it.pillows ? (<>
@@ -67,11 +68,12 @@ export function ProductRail({ title = 'Our most loved sleep products', intro = '
             </div>
             <b>{it.name}</b>
             <span className="is-desc">{it.desc}</span>
+            </Link>
             <div className="sk-pc-foot">
               <span className="sk-price">{it.from ? 'From ' : ''}{formatPrice(it.price, symbol)}{it.compare && <s>{formatPrice(it.compare, symbol)}</s>}</span>
-              <span className="sk-go" aria-hidden="true"><Ico name="right" /></span>
+              <QuickAdd {...(it.pillows ? { bundleId: it.key } : { productId: it.key })} />
             </div>
-          </Link>
+          </div>
         ))}
         <a href="#newsletter" className="sk-pc">
           <div className="sk-pc-img is-soon">
@@ -99,7 +101,7 @@ export function ProductGrid({ title = 'Our most loved sleep products', intro = '
   const { symbol, isCA } = useCurrency();
   const items = [
     ...BUNDLES.map(b => ({
-      key: b.id, to: `/product/signature-cold-pillow?bundle=${b.id}`, img: GRID_PHOTOS[b.id], name: 'Signature Cold Pillow',
+      key: b.id, pillows: b.pillows, to: `/product/signature-cold-pillow?bundle=${b.id}`, img: GRID_PHOTOS[b.id], name: 'Signature Cold Pillow',
       alt: b.pillows === 2 ? 'Signature Cold Pillow, cool-touch side and soft bamboo side' : 'A woman holding the Signature Cold Pillow',
       desc: b.pillows === 2 ? 'Two adjustable cooling pillows, one price.' : 'Four pillows for both sides of the bed.',
       tag: b.pillows === 2 ? 'Buy 1, get 1 free' : 'Buy 2, get 2 free',
@@ -119,17 +121,18 @@ export function ProductGrid({ title = 'Our most loved sleep products', intro = '
       </div>
       <div className="sk-pgrid">
         {items.map((it, i) => (
-          <Reveal key={it.key} once delay={(i % 2) * 100}><Link to={it.to} className="sk-pc is-big">
+          <Reveal key={it.key} once delay={(i % 2) * 100}><div className="sk-pc is-big"><Link to={it.to} className="sk-pc-link">
             <div className="sk-pc-img">
               <img className="is-ph" src={it.img} {...dim(it.img)} {...rs(it.img, '(max-width: 767px) 100vw, 590px')} loading="lazy" decoding="async" alt={it.alt} />
             </div>
             <b>{it.name}{it.tag && <span className="sk-tag">{it.tag}</span>}</b>
             <span className="is-desc">{it.desc}</span>
+            </Link>
             <div className="sk-pc-foot">
               <span className="sk-price">{it.from ? 'From ' : ''}{formatPrice(it.price, symbol)}{it.compare && <s>{formatPrice(it.compare, symbol)}</s>}</span>
-              <span className="sk-go" aria-hidden="true"><Ico name="right" /></span>
+              <QuickAdd {...(it.pillows ? { bundleId: it.key } : { productId: it.key })} />
             </div>
-          </Link></Reveal>
+          </div></Reveal>
         ))}
       </div>
     </div></section>

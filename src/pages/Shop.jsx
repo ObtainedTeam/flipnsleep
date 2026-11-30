@@ -2,8 +2,9 @@ import { Link } from 'react-router-dom';
 import { useCurrency, formatPrice, getPrice } from '../currency.jsx';
 import { BUNDLES, PRODUCT, products, IMG, dim, rs } from '../data';
 import Reveal from '../components/Reveal';
-import { Cloud, Ico, PageHead, NightBand } from '../components/Sky';
+import { Cloud, PageHead, NightBand } from '../components/Sky';
 import { TrustRow } from '../components/Sections';
+import QuickAdd from '../components/QuickAdd';
 
 // Shop: de twee kussenbundels groot bovenaan, daaronder de rest van het assortiment.
 export default function Shop() {
@@ -24,7 +25,7 @@ export default function Shop() {
             const cm = isCA ? b.compareAt.cad : b.compareAt.usd;
             const img = { src: IMG.coverDuo, ...dim(IMG.coverDuo), ...rs(IMG.coverDuo, '(max-width: 699px) 60vw, 340px'), decoding: 'async' };
             return (
-              <Reveal key={b.id} once delay={i * 100}><Link to={`/product/${PRODUCT.id}?bundle=${b.id}`} className="sk-pc is-wide">
+              <Reveal key={b.id} once delay={i * 100}><div className="sk-pc is-wide"><Link to={`/product/${PRODUCT.id}?bundle=${b.id}`} className="sk-pc-link">
                 <div className="sk-pc-img">
                   <span className="sk-tag">{b.pillows === 2 ? 'Buy 1, get 1 free' : 'Buy 2, get 2 free'}</span>
                   <Cloud className="is-a" /><Cloud className="is-b" />
@@ -33,11 +34,12 @@ export default function Shop() {
                 </div>
                 <b>{b.pillows} pillows</b>
                 <span className="is-desc">{b.blurb}</span>
+                </Link>
                 <div className="sk-pc-foot">
                   <span className="sk-price">{formatPrice(p, symbol)}<s>{formatPrice(cm, symbol)}</s><span style={{ fontWeight: 400, fontSize: 15, color: 'var(--ink-2)', marginLeft: 10 }}>{formatPrice(p / b.pillows, symbol)} a pillow</span></span>
-                  <span className="sk-go" aria-hidden="true"><Ico name="right" /></span>
+                  <QuickAdd bundleId={b.id} />
                 </div>
-              </Link></Reveal>
+              </div></Reveal>
             );
           })}
         </div>
@@ -54,15 +56,16 @@ export default function Shop() {
             const p = getPrice(prod, isCA);
             const cm = prod.compareAt ? (isCA ? prod.compareAt.cad : prod.compareAt.usd) : null;
             return (
-              <Reveal key={prod.id} once delay={i * 80}><Link to={`/product/${prod.id}`} className="sk-pc">
+              <Reveal key={prod.id} once delay={i * 80}><div className="sk-pc"><Link to={`/product/${prod.id}`} className="sk-pc-link">
                 <div className="sk-pc-img"><img className="is-ph" src={prod.images[0]} {...dim(prod.images[0])} loading="lazy" decoding="async" alt={prod.name} /></div>
                 <b>{prod.name}</b>
                 <span className="is-desc">{prod.tagline}</span>
+                </Link>
                 <div className="sk-pc-foot">
                   <span className="sk-price">{prod.sizes.length > 1 ? 'From ' : ''}{formatPrice(p, symbol)}{cm && <s>{formatPrice(cm, symbol)}</s>}</span>
-                  <span className="sk-go" aria-hidden="true"><Ico name="right" /></span>
+                  <QuickAdd productId={prod.id} />
                 </div>
-              </Link></Reveal>
+              </div></Reveal>
             );
           })}
         </div>

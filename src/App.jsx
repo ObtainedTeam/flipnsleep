@@ -1,5 +1,5 @@
 import { c } from './theme';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import Nav from './components/Nav';
 import Footer from './components/Footer';
@@ -24,6 +24,11 @@ export function AppShell() {
   const [cartOpen, setCartOpen] = useState(false);
   const { pathname } = useLocation();
   const isQuiz = pathname.startsWith('/quiz');
+  useEffect(() => {
+    const open = () => setCartOpen(true);
+    window.addEventListener('fns:cart-open', open);
+    return () => window.removeEventListener('fns:cart-open', open);
+  }, []);
 
   return (
       <CurrencyProvider>
