@@ -153,10 +153,7 @@ export default function Cart({ isOpen, onClose }) {
           })()}
 
           {lines.length === 0 ? (
-            <div style={{ textAlign: 'center', marginTop: 60 }}>
-              <p style={{ fontSize: T.sm[0], color: c.grayD, marginBottom: 20 }}>Your cart is empty.</p>
-              <a href="/product/signature-cold-pillow" style={BTN}>Shop the deal</a>
-            </div>
+            <EmptyCart onClose={onClose} symbol={symbol} isCA={isCA} />
           ) : lines.map(l => (
             <div key={l.key} style={{ display: 'flex', gap: 12, background: c.white, borderRadius: R.sm, padding: 16, marginBottom: 12, boxShadow: SH.card }}>
               <img src={l.image} {...dim(l.image)} {...rs(l.image, '74px')} loading="lazy" decoding="async" alt="" style={{ width: 74, height: 74, objectFit: l.imgFit, borderRadius: R.sm, background: c.sky }} />
@@ -227,6 +224,48 @@ export default function Cart({ isOpen, onClose }) {
           </footer>
         )}
       </aside>
+    </div>
+  );
+}
+
+// Lege mand: niet leeg laten, maar meteen de deal en een paar populaire
+// producten tonen. De deal (1+1) kan direct in de mand.
+const EMPTY_PICKS = ['signature-sleep-mask', 'cooling-comforter', 'cooling-weighted-blanket'];
+function EmptyCart({ onClose, symbol, isCA }) {
+  const deal = bundleById('1p1');
+  const img = '/images/gallery-hero.webp';
+  const price = getPrice(deal, isCA);
+  const compare = isCA ? deal.compareAt.cad : deal.compareAt.usd;
+  const picks = EMPTY_PICKS.map(productById).filter(Boolean);
+  return (
+    <div>
+      <p style={{ fontSize: T.sm[0], color: c.grayD, margin: '4px 2px 14px' }}>Your cart is empty. Start with our best deal:</p>
+      <div style={{ background: c.white, borderRadius: R.lg, overflow: 'hidden', boxShadow: SH.card }}>
+        <Link to="/product/signature-cold-pillow?bundle=1p1" onClick={onClose} style={{ display: 'block', position: 'relative', background: c.sky }}>
+          <img src={img} {...dim(img)} {...rs(img, '380px')} loading="lazy" decoding="async" alt="Signature Cold Pillow, cool-touch side and soft bamboo side" style={{ display: 'block', width: '100%', height: 190, objectFit: 'cover' }} />
+          <span style={{ position: 'absolute', top: 12, right: 12, transform: 'rotate(-3deg)', background: c.amber, color: c.navy, fontFamily: FONT_DISPLAY, fontSize: 15, lineHeight: 1, padding: '8px 12px', borderRadius: 14, boxShadow: '0 4px 10px rgba(20,16,64,.18)' }}>Buy 1, get 1 free</span>
+        </Link>
+        <div style={{ padding: 16 }}>
+          <div style={{ fontFamily: FONT_SUB, fontWeight: 600, fontSize: 16, color: c.navy }}>Signature Cold Pillow, 2 pillows</div>
+          <div style={{ fontSize: T.xs[0], color: c.grayD, margin: '4px 0 10px', lineHeight: LH.body }}>Flip to cool, adjust to fit. Free extra filling and a sleep mask included.</div>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+            <span style={{ fontSize: T.sm[0], fontWeight: 700 }}>{formatPrice(price, symbol)} <s style={{ fontWeight: 400, color: c.gray, fontSize: T.xs[0] }}>{formatPrice(compare, symbol)}</s></span>
+            <button type="button" onClick={() => CartContext.add('1p1', 1)} style={BTN_SM}>Add to cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div style={{ fontSize: T.sm[0], fontWeight: 600, color: c.navy, margin: '20px 2px 8px', fontFamily: FONT_SUB }}>Popular picks</div>
+      {picks.map(p => (
+        <Link key={p.id} to={`/product/${p.id}`} onClick={onClose} className="card-hover" style={{ display: 'flex', gap: 12, alignItems: 'center', background: c.white, borderRadius: R.sm, padding: '12px 16px', marginBottom: 8, textDecoration: 'none', boxShadow: SH.card }}>
+          <img src={p.images[0]} {...dim(p.images[0])} {...rs(p.images[0], '48px')} loading="lazy" decoding="async" alt="" style={{ width: 48, height: 48, objectFit: 'cover', borderRadius: R.sm, background: c.sky, flexShrink: 0 }} />
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div style={{ fontFamily: FONT_SUB, fontSize: T.sm[0], fontWeight: 600, color: c.navy, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{p.name}</div>
+            <div style={{ fontSize: T.xs[0], color: c.grayD }}>{p.sizes.length > 1 ? 'From ' : ''}{formatPrice(getPrice(p, isCA), symbol)}</div>
+          </div>
+          <span style={{ fontSize: T.xs[0], fontWeight: 600, color: c.navy, flexShrink: 0, textDecoration: 'underline', textUnderlineOffset: 4 }}>View</span>
+        </Link>
+      ))}
     </div>
   );
 }
