@@ -18,7 +18,7 @@ export const VARIANT_IDS = {
    mee naar de checkout: die blijft dan gewoon werken zoals voorheen. */
 export const GIFT_VARIANT_IDS = {
   filling: '51205720440897', // 500 g Extra Filling (Free Gift), één per kussen (waarde $14.99)
-  mask: '51205721784385',    // Sleep Mask (Free Gift), één per bestelling (waarde $29.99)
+  mask: '51239482622017',    // Signature Sleep Mask, kleur Baby Blue, één per bestelling vanaf 2 kussens (waarde $29.99)
 };
 
 // In development tonen we wat nog op Shopify wacht, zodat de opmaak te zien is.
