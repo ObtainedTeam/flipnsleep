@@ -24,6 +24,8 @@ export function CurrencyProvider({ children }) {
 
   const symbol = isCA ? "CA$" : "$";
   const region = isCA ? "CA" : "US";
+  // Valuta voor de chatwidget (productkaarten).
+  useEffect(() => { window.__shopCurrency = isCA ? "cad" : "usd"; }, [isCA]);
 
   return (
     <CurrencyContext.Provider value={{ symbol, isCA, region }}>

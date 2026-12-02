@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import Nav from './components/Nav';
 import Footer from './components/Footer';
-import Cart from './components/Cart';
+import Cart, { CartContext } from './components/Cart';
 import ExitPopup from './components/ExitPopup';
 import NewsletterPopup from './components/NewsletterPopup';
 import ScrollToTop from './components/ScrollToTop';
@@ -26,8 +26,16 @@ export function AppShell() {
   const isQuiz = pathname.startsWith('/quiz');
   useEffect(() => {
     const open = () => setCartOpen(true);
+    // De chatagent (obtained-chat widget) kan producten in de mand leggen.
+    const fromChat = (e) => {
+      const d = e.detail || {};
+      if (d.type === 'bundle') CartContext.add(d.id, 1);
+      else if (d.id) CartContext.addProduct(d.id, d.size, d.color, 1);
+      setCartOpen(true);
+    };
     window.addEventListener('fns:cart-open', open);
-    return () => window.removeEventListener('fns:cart-open', open);
+    window.addEventListener('chat:add-to-cart', fromChat);
+    return () => { window.removeEventListener('fns:cart-open', open); window.removeEventListener('chat:add-to-cart', fromChat); };
   }, []);
 
   return (
