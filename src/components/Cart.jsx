@@ -54,6 +54,25 @@ export const CartContext = {
   emit() { listeners.forEach(fn => fn([...this.items])); },
 };
 
+// Momentopname voor de klantchat: het team ziet in het dashboard wat er in de winkelwagen zit.
+if (typeof window !== 'undefined') {
+  window.__chatCart = () => {
+    const isCA = window.__shopCurrency === 'cad';
+    const money = (n) => `$${n.toFixed(2)}${isCA ? ' CAD' : ''}`;
+    let total = 0;
+    const items = CartContext.items.map(i => {
+      const x = i.bundleId ? bundleById(i.bundleId) : productById(i.productId);
+      if (!x) return null;
+      const unit = getPrice(x, isCA);
+      total += unit * i.qty;
+      return i.bundleId
+        ? { name: 'Signature Cold Pillow', variant: x.label, qty: i.qty, price: money(unit * i.qty) }
+        : { name: x.name, variant: [i.size, i.color].filter(Boolean).join(' · '), qty: i.qty, price: money(unit * i.qty) };
+    }).filter(Boolean);
+    return { items, total: items.length ? money(total) : null };
+  };
+}
+
 export default function Cart({ isOpen, onClose }) {
   const { symbol, isCA } = useCurrency();
   const [items, setItems] = useState([...CartContext.items]);
